@@ -1,0 +1,616 @@
+export type Category = "Research" | "Engineering" | "Company News" | "Tutorial";
+
+export interface Author {
+  name: string;
+  role: string;
+  initials: string;
+  color: string;
+}
+
+export interface Post {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category: Category;
+  author: Author;
+  date: string;
+  readingTime: number;
+  content: string;
+}
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  initials: string;
+  color: string;
+  bio: string;
+  links: { label: string; url: string }[];
+}
+
+export interface Newsletter {
+  title: string;
+  date: string;
+  description: string;
+}
+
+export const authors: Record<string, Author> = {
+  elena: {
+    name: "Dr. Elena Vasquez",
+    role: "Head of Research",
+    initials: "EV",
+    color: "from-purple-500 to-blue-500",
+  },
+  raj: {
+    name: "Raj Patel",
+    role: "CTO",
+    initials: "RP",
+    color: "from-cyan-500 to-blue-500",
+  },
+  sarah: {
+    name: "Sarah Chen",
+    role: "CEO & Founder",
+    initials: "SC",
+    color: "from-pink-500 to-purple-500",
+  },
+  marcus: {
+    name: "Marcus Webb",
+    role: "Lead Engineer",
+    initials: "MW",
+    color: "from-green-500 to-cyan-500",
+  },
+  anika: {
+    name: "Dr. Anika Johansson",
+    role: "Research Scientist",
+    initials: "AJ",
+    color: "from-amber-500 to-orange-500",
+  },
+};
+
+export const posts: Post[] = [
+  {
+    slug: "how-light-becomes-data",
+    title: "How Light Becomes Data: The Binary Bounce Principle",
+    excerpt:
+      "Exploring the fundamental mechanism behind Lumoxic's approach to optical computing: how photon reflection angles encode binary information.",
+    category: "Research",
+    author: authors.elena,
+    date: "2026-04-28",
+    readingTime: 8,
+    content: `## The Core Insight
+
+At the heart of Lumoxic AI's research lies a deceptively simple observation: when a photon strikes a reflective surface, the angle at which it bounces away carries information. By establishing a 45-degree threshold, we can classify every photon interaction as a binary digit. Photons reflecting at angles less than 45 degrees register as 0, while those reflecting at angles greater than or equal to 45 degrees register as 1.
+
+This is the Binary Bounce Principle, and it forms the foundation of our entire computational framework. Unlike conventional silicon-based computing, which relies on electrical charge states, our approach leverages the inherent properties of light itself to encode and process data.
+
+## From Single Photons to Data Streams
+
+A single photon bounce gives us one bit. But the power of the Binary Bounce Principle emerges at scale. By orchestrating millions of photon interactions per microsecond through carefully engineered reflective lattices, we create dense streams of binary data that can be channeled into neural network computations.
+
+Our Luminous Natural Bounce Engine (LNBE) coordinates these interactions using micro-mirror arrays with nanometer-precision alignment. Each mirror in the array can be tilted to control the reflection angle, effectively programming the binary output. The result is a massively parallel data generation system that operates at the speed of light -- quite literally.
+
+> "The universe has been computing with light for billions of years. We are simply learning to read the output." -- Dr. Elena Vasquez
+
+## Why This Matters for AI
+
+Traditional AI training is constrained by the von Neumann bottleneck: data must shuttle between memory and processor through a narrow bus. With photon-based binary encoding, data generation and processing happen simultaneously in the same physical space. There is no bus, no bottleneck, and no wasted clock cycles waiting for memory access.
+
+Our early benchmarks show that a single LNBE unit can generate training data at rates exceeding 10 terabits per second, with energy consumption roughly one-tenth that of equivalent GPU-based systems. This is not incremental improvement; it is a fundamental shift in how we think about computation.
+
+## Looking Ahead
+
+The Binary Bounce Principle is just the beginning. In upcoming publications, we will detail how bounce sequences can encode not just binary values but gradient information, enabling direct optical backpropagation. The implications for training efficiency are profound, and we are eager to share our findings with the broader research community.`,
+  },
+  {
+    slug: "introducing-lnbe-base-v1",
+    title: "Introducing LNBE-Base-v1: Our First Photon AI Model",
+    excerpt:
+      "A deep dive into LNBE-Base-v1, the first neural network trained entirely using photon-encoded binary data from our optical computing platform.",
+    category: "Engineering",
+    author: authors.raj,
+    date: "2026-04-20",
+    readingTime: 10,
+    content: `## What Is LNBE-Base-v1?
+
+Today we are publicly announcing LNBE-Base-v1, the first neural network model trained end-to-end using data generated by our Luminous Natural Bounce Engine. This 1.2-billion parameter language model represents a proof of concept that photon-derived training data can produce models competitive with those trained on conventionally generated datasets.
+
+LNBE-Base-v1 was trained over 14 days on a single LNBE rack unit, consuming approximately 2,400 kWh of energy. For comparison, a model of equivalent size trained on a GPU cluster would typically require 15,000-20,000 kWh. The energy savings alone validate our core thesis.
+
+## Architecture and Training
+
+The model architecture follows a standard transformer design with some modifications to accommodate the unique properties of photon-encoded data:
+
+\`\`\`python
+class LNBETransformerBlock:
+    def __init__(self, d_model=2048, n_heads=16):
+        self.attention = PhotonMultiHeadAttention(d_model, n_heads)
+        self.feed_forward = BounceEncodedFFN(d_model, d_model * 4)
+        self.norm1 = OpticalLayerNorm(d_model)
+        self.norm2 = OpticalLayerNorm(d_model)
+
+    def forward(self, x, bounce_mask=None):
+        # Photon-aware attention with bounce angle masking
+        attn_out = self.attention(self.norm1(x), mask=bounce_mask)
+        x = x + attn_out
+        ff_out = self.feed_forward(self.norm2(x))
+        return x + ff_out
+\`\`\`
+
+The key innovation is the \`bounce_mask\` parameter, which allows the attention mechanism to weight tokens based on the confidence of their photon-derived encoding. Photons with reflection angles very close to the 45-degree threshold produce lower-confidence bits, and the mask ensures these ambiguous signals are appropriately down-weighted during training.
+
+## Benchmark Results
+
+On standard NLP benchmarks, LNBE-Base-v1 achieves performance within 3-5% of comparably sized models trained on GPU infrastructure. While this gap exists, it is remarkably small given that this is our first-generation system. More importantly, the model exhibits unique strengths in pattern recognition tasks that we attribute to the inherently parallel nature of photon data generation.
+
+## What Comes Next
+
+We are already working on LNBE-Base-v2, which will incorporate our new gradient-encoded bounce sequences for direct optical backpropagation. We expect this to close the performance gap entirely while further reducing energy consumption. The model weights for v1 will be released under an open research license next month.`,
+  },
+  {
+    slug: "why-optical-computing-will-replace-silicon",
+    title: "Why Optical Computing Will Replace Silicon",
+    excerpt:
+      "Silicon-based computing is approaching fundamental physical limits. Here is why photonic architectures represent the inevitable next step.",
+    category: "Research",
+    author: authors.elena,
+    date: "2026-04-12",
+    readingTime: 7,
+    content: `## The End of Moore's Law
+
+For decades, the semiconductor industry has relied on shrinking transistor sizes to deliver exponential gains in computing power. But we are now approaching atomic-scale limits. At 2nm and below, quantum tunneling effects cause electrons to leak through transistor gates, creating errors and generating waste heat. The physics simply does not allow silicon to scale much further.
+
+Meanwhile, the computational demands of AI are growing faster than ever. Training frontier models now requires megawatts of power and months of compute time. The gap between what we need and what silicon can deliver is widening, and no amount of clever chip architecture can overcome fundamental physical constraints.
+
+## The Photonic Advantage
+
+Light does not have these problems. Photons do not interact with each other in free space, meaning optical signals can cross paths without interference. They travel at the speed of light, obviously, and they generate negligible heat. A photonic computing system can, in principle, perform millions of operations simultaneously in a single optical element, whereas a silicon chip must process operations sequentially through logic gates.
+
+> "Electrons push through wires like water through pipes. Photons fly through space like thoughts through air. The metaphor tells you everything about which paradigm wins." -- Sarah Chen, CEO
+
+At Lumoxic AI, we have demonstrated that these theoretical advantages translate into real-world performance. Our LNBE prototype processes data at speeds that would require thousands of GPUs to match, while fitting in a single rack unit and drawing power comparable to a household appliance.
+
+## The Transition Timeline
+
+We believe the transition from silicon to photonic computing will follow a pattern similar to the shift from vacuum tubes to transistors. The first phase, which we are in now, involves proving that optical systems can perform useful computation. The second phase will see hybrid systems that combine photonic data generation with traditional silicon processing. The third phase will see fully photonic computing stacks that handle everything from data encoding to model inference.
+
+## Challenges Remaining
+
+We do not want to oversell the current state of the technology. Significant engineering challenges remain, particularly around photon source reliability, mirror alignment precision at scale, and the development of optical memory systems. But these are engineering problems, not physics problems. The fundamental science is sound, and the trajectory is clear. Silicon had its era. The age of light is beginning.`,
+  },
+  {
+    slug: "building-energy-efficient-ai-pipeline",
+    title: "Building a 10x More Energy Efficient AI Pipeline",
+    excerpt:
+      "How Lumoxic AI's photonic architecture achieves an order-of-magnitude reduction in energy consumption for AI training workloads.",
+    category: "Engineering",
+    author: authors.marcus,
+    date: "2026-04-05",
+    readingTime: 9,
+    content: `## The Energy Problem in AI
+
+The energy footprint of AI training has become impossible to ignore. A single GPT-scale training run can consume as much electricity as a small town uses in a year. Data centers are straining power grids, and the carbon impact is substantial. This is not sustainable, and the industry knows it.
+
+At Lumoxic AI, energy efficiency is not an afterthought -- it is a core design principle. Our photonic pipeline achieves roughly 10x better energy efficiency compared to GPU-based training, and we believe there is room for another order-of-magnitude improvement as the technology matures.
+
+## Where the Energy Goes
+
+In a conventional AI training pipeline, energy is consumed at every stage: data loading from storage, transfer across the network, computation in the GPU, and cooling to manage the heat generated by all of the above. The GPU computation itself is surprisingly inefficient -- modern GPUs convert only about 30-40% of their electrical input into useful computation, with the rest becoming heat.
+
+\`\`\`
+Conventional Pipeline Energy Breakdown:
+  Data I/O:      15%
+  GPU Compute:   45%
+  Cooling:       25%
+  Networking:    10%
+  Overhead:       5%
+
+LNBE Pipeline Energy Breakdown:
+  Photon Source:  20%
+  Mirror Arrays:  5%
+  Signal Capture: 15%
+  Post-Processing: 40%
+  Cooling:        10%
+  Overhead:       10%
+\`\`\`
+
+## Our Approach
+
+The LNBE pipeline eliminates several of the most energy-intensive stages entirely. Because data is generated optically, there is no storage I/O bottleneck. Because photons generate negligible heat, cooling requirements drop dramatically. And because computation happens at the speed of light through passive optical elements, there are no power-hungry transistors switching billions of times per second.
+
+The largest energy consumer in our pipeline is post-processing, where the raw photon-encoded binary streams are converted into tensor formats suitable for model training. We are actively working on optical tensor encoding that would eliminate this step entirely.
+
+## Real-World Measurements
+
+In our most recent training run (LNBE-Base-v1), we measured total energy consumption at 2,400 kWh over 14 days. An equivalent training run on an A100 GPU cluster was estimated at approximately 18,000 kWh. That is a 7.5x improvement, and our system was running a first-generation prototype with significant optimization headroom remaining.
+
+We are publishing our full energy measurement methodology and data as a technical report, because we believe transparency around AI energy consumption is critical for the industry.`,
+  },
+  {
+    slug: "lumoxic-raises-seed-round",
+    title: "Lumoxic AI Raises Seed Round to Advance Photon Computing",
+    excerpt:
+      "Announcing our seed funding round to accelerate the development of photonic AI infrastructure and bring optical computing to production.",
+    category: "Company News",
+    author: authors.sarah,
+    date: "2026-03-28",
+    readingTime: 5,
+    content: `## A New Chapter
+
+We are thrilled to announce that Lumoxic AI has raised a seed round of funding to accelerate the development of our photonic AI computing platform. The round was led by Convergence Ventures, with participation from Photon Capital, DeepTech Partners, and several prominent angel investors from the AI and photonics research communities.
+
+This funding will enable us to transition from our current prototype stage to a production-ready system capable of training frontier AI models. We plan to use the capital across three key areas: scaling our mirror array manufacturing, building out our software stack, and expanding our research team.
+
+## Why Now?
+
+The timing for photonic AI computing has never been better. Three converging trends make this the right moment to build:
+
+First, AI energy consumption has become a first-order concern for the industry. Hyperscalers are scrambling to secure power capacity, and the environmental impact of AI training is drawing regulatory attention. Our technology directly addresses this challenge.
+
+Second, advances in nanofabrication have made it possible to manufacture mirror arrays with the precision our system requires at reasonable cost. Five years ago, the manufacturing technology simply was not there.
+
+Third, the AI research community has matured to the point where alternative computing paradigms are taken seriously. The conversation has shifted from "can anything replace GPUs?" to "what will replace GPUs, and when?"
+
+## Our Roadmap
+
+With this funding, we plan to achieve several key milestones over the next 18 months. We will scale our LNBE hardware from single-rack prototypes to multi-rack production systems. We will release LNBE-Base-v2 and v3 with progressively better performance. We will open our platform to select research partners for collaborative development. And we will begin the engineering work necessary for our Series A, which we expect to raise in early 2027.
+
+## Thank You
+
+To our investors: thank you for believing in a vision that many still consider audacious. To the research community: we are building this for you, and we cannot wait to put these tools in your hands. To our team: this is just the beginning, and the best work lies ahead.`,
+  },
+  {
+    slug: "photons-to-parameters",
+    title: "From Photons to Parameters: Training Neural Networks with Light",
+    excerpt:
+      "A practical tutorial on how Lumoxic AI converts raw photon bounce data into neural network training signals using the LNBE SDK.",
+    category: "Tutorial",
+    author: authors.raj,
+    date: "2026-03-20",
+    readingTime: 12,
+    content: `## Introduction
+
+This tutorial walks through the complete pipeline for converting photon bounce data into neural network training signals. By the end, you will understand how raw optical measurements become the gradients that update model weights, and you will have working code using the LNBE SDK.
+
+## Prerequisites
+
+You will need the LNBE SDK (currently available to research partners) and a basic understanding of neural network training. Familiarity with Python and PyTorch is assumed.
+
+\`\`\`bash
+pip install lnbe-sdk torch numpy
+\`\`\`
+
+## Step 1: Capturing Bounce Data
+
+The first step is to configure the mirror array and capture raw bounce data. Each bounce event produces a tuple of (angle, intensity, timestamp):
+
+\`\`\`python
+from lnbe import BounceCapture, MirrorArray
+
+# Initialize the mirror array with default 45-degree threshold
+array = MirrorArray(rows=1024, cols=1024, threshold_deg=45.0)
+
+# Create a capture session
+capture = BounceCapture(array, sample_rate_mhz=100)
+
+# Capture 1 second of bounce data (~100M events)
+events = capture.record(duration_sec=1.0)
+print(f"Captured {len(events):,} bounce events")
+\`\`\`
+
+## Step 2: Binary Encoding
+
+Next, we convert the raw bounce angles into binary sequences using the threshold classifier:
+
+\`\`\`python
+from lnbe.encoding import BinaryEncoder
+
+encoder = BinaryEncoder(threshold_deg=45.0, confidence_weight=True)
+binary_stream = encoder.encode(events)
+
+# The stream contains both bits and confidence scores
+print(f"Binary stream length: {len(binary_stream.bits):,} bits")
+print(f"Average confidence: {binary_stream.confidence.mean():.4f}")
+\`\`\`
+
+The \`confidence_weight\` parameter is important -- it assigns higher confidence to photons whose reflection angles are far from the 45-degree threshold, and lower confidence to those near the boundary. This confidence information is crucial for training quality.
+
+## Step 3: Tensor Conversion
+
+The binary stream must be reshaped into tensors compatible with your model architecture:
+
+\`\`\`python
+from lnbe.tensor import StreamToTensor
+
+converter = StreamToTensor(
+    chunk_size=2048,     # tokens per sequence
+    embed_dim=512,       # embedding dimension
+    confidence_floor=0.6 # discard low-confidence bits
+)
+
+training_tensors = converter.convert(binary_stream)
+print(f"Generated {len(training_tensors)} training batches")
+\`\`\`
+
+## Step 4: Training Integration
+
+Finally, integrate the photon-derived tensors into a standard PyTorch training loop. The key difference from conventional training is the confidence-weighted loss function:
+
+\`\`\`python
+import torch
+from lnbe.training import PhotonWeightedLoss
+
+model = YourModel()
+optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)
+loss_fn = PhotonWeightedLoss(base_loss=torch.nn.CrossEntropyLoss())
+
+for batch in training_tensors:
+    optimizer.zero_grad()
+    outputs = model(batch.input_ids)
+    loss = loss_fn(outputs, batch.labels, batch.confidence)
+    loss.backward()
+    optimizer.step()
+\`\`\`
+
+The \`PhotonWeightedLoss\` wrapper scales the loss contribution of each token by its photon confidence score, ensuring that ambiguous bounce measurements contribute proportionally less to gradient updates. This simple modification consistently improves training stability and final model quality.`,
+  },
+  {
+    slug: "mathematics-of-bounce-angles",
+    title: "The Mathematics of Bounce Angles: Converting Light to Binary",
+    excerpt:
+      "A rigorous mathematical treatment of the reflection angle classification system that underpins photon-based binary encoding.",
+    category: "Research",
+    author: authors.anika,
+    date: "2026-03-12",
+    readingTime: 11,
+    content: `## Formal Framework
+
+Let us establish the mathematical framework for the Binary Bounce classification system. Consider a photon incident on a planar reflective surface with surface normal vector n. By Snell's law of reflection, the angle of incidence equals the angle of reflection. We define the classification function as follows.
+
+Given reflection angle theta measured from the surface normal, we define the binary classification:
+
+\`\`\`
+B(theta) = 0  if theta < pi/4  (45 degrees)
+B(theta) = 1  if theta >= pi/4
+\`\`\`
+
+This threshold was not chosen arbitrarily. The 45-degree angle represents the point of maximum sensitivity in our optical detection system, where small changes in mirror alignment produce the largest changes in detector signal. This maximizes the signal-to-noise ratio of the binary encoding.
+
+## Confidence Function
+
+Not all binary classifications carry equal certainty. We define a confidence function C(theta) that quantifies how far a given reflection angle lies from the classification boundary:
+
+\`\`\`
+C(theta) = |2 * theta / pi - 0.5| * 2
+
+Where:
+  C(0) = 1.0      (maximum confidence for 0-degree reflection)
+  C(pi/4) = 0.0   (zero confidence at the threshold)
+  C(pi/2) = 1.0   (maximum confidence for 90-degree reflection)
+\`\`\`
+
+This linear confidence function is a simplification. In practice, we use a sigmoid-based confidence function that more accurately models the noise characteristics of our photodetector arrays:
+
+\`\`\`
+C_sigmoid(theta) = |2 * sigmoid(k * (theta - pi/4)) - 1|
+\`\`\`
+
+where k is a steepness parameter calibrated to the specific detector hardware. For our current generation of detectors, k is approximately 12.
+
+## Statistical Properties
+
+A key result in our analysis concerns the distribution of reflection angles in a properly calibrated mirror array. When the mirror surfaces are aligned with Gaussian perturbations around their nominal angles, the resulting reflection angle distribution follows a folded normal distribution.
+
+> "The elegance of the system lies in the fact that information theory and optics converge at exactly the same threshold. The 45-degree boundary maximizes both optical sensitivity and Shannon entropy simultaneously." -- Dr. Anika Johansson
+
+The entropy of the binary output stream is maximized when the probability of producing a 0 equals the probability of producing a 1. Through careful mirror calibration, we achieve bit balance ratios consistently between 0.498 and 0.502, yielding near-maximum entropy and therefore maximum information density.
+
+## Error Analysis
+
+The primary source of classification error is photon shot noise at the detector. For our current detector arrays, the shot-noise-limited angular resolution is approximately 0.1 degrees. This means that photons with reflection angles between 44.9 and 45.1 degrees have significant probability of misclassification. The confidence function described above effectively handles this uncertainty by down-weighting these borderline measurements during downstream processing.
+
+We have published the complete mathematical proofs and derivations in our technical report, available on our research page. The framework has been validated through over 10 billion photon measurements and shows excellent agreement between theoretical predictions and experimental results.`,
+  },
+  {
+    slug: "open-source-binary-bounce-simulator",
+    title: "Our Open Source Binary Bounce Simulator",
+    excerpt:
+      "Announcing the release of BounceBox, an open source simulator that lets researchers experiment with photon-based binary encoding without hardware.",
+    category: "Engineering",
+    author: authors.marcus,
+    date: "2026-03-05",
+    readingTime: 6,
+    content: `## Introducing BounceBox
+
+We believe that the future of photonic computing depends on broad community participation, not just access to specialized hardware. That is why today we are releasing BounceBox, a high-fidelity open source simulator for photon-based binary encoding.
+
+BounceBox models the complete optical pipeline: photon emission, mirror reflection, angle classification, and binary stream generation. It includes realistic noise models calibrated against our physical hardware, so that algorithms developed in simulation transfer reliably to real LNBE systems.
+
+## Getting Started
+
+BounceBox is available on GitHub and can be installed via pip:
+
+\`\`\`bash
+pip install bouncebox
+
+# Verify installation
+python -c "import bouncebox; bouncebox.selftest()"
+\`\`\`
+
+A minimal simulation requires just a few lines of code:
+
+\`\`\`python
+from bouncebox import Simulator, MirrorConfig
+
+# Create a simulator with a 256x256 mirror array
+sim = Simulator(
+    mirror_config=MirrorConfig(rows=256, cols=256),
+    noise_model="gaussian",
+    noise_sigma=0.05
+)
+
+# Run simulation and get binary output
+result = sim.run(n_photons=1_000_000, threshold_deg=45.0)
+
+print(f"Bits generated: {len(result.bits):,}")
+print(f"Bit balance: {result.bit_balance:.4f}")
+print(f"Mean confidence: {result.mean_confidence:.4f}")
+\`\`\`
+
+## Features
+
+BounceBox includes several features designed to make photonic computing research accessible. The simulator supports configurable mirror array geometries from small research grids to production-scale arrays. Multiple noise models are available, from simple Gaussian approximations to physics-based shot noise simulation. A built-in visualization toolkit renders mirror states and photon trajectories. And a benchmark suite lets you compare your algorithms against our reference implementations.
+
+\`\`\`python
+# Visualization example
+from bouncebox.viz import plot_bounce_distribution
+
+result = sim.run(n_photons=100_000, threshold_deg=45.0)
+plot_bounce_distribution(result, save_path="bounce_dist.png")
+\`\`\`
+
+## Community and Contributions
+
+BounceBox is released under the Apache 2.0 license. We welcome contributions from the community, whether in the form of new noise models, optimization algorithms, visualization tools, or documentation improvements.
+
+We have already seen interest from several university research groups who plan to use BounceBox in their coursework and research projects. If you are an educator or researcher interested in using BounceBox, we would love to hear from you -- reach out through our GitHub discussions page or via email.
+
+The simulator is just the first step in our open source strategy. Over the coming months, we plan to release additional tools including our training data pipeline library, benchmark datasets, and eventually the LNBE SDK itself.`,
+  },
+];
+
+export const teamMembers: TeamMember[] = [
+  {
+    name: "Sarah Chen",
+    role: "CEO & Founder",
+    initials: "SC",
+    color: "from-pink-500 to-purple-500",
+    bio: "Former quantum optics researcher at MIT with a PhD in Applied Physics. Sarah spent eight years at a leading photonics startup before founding Lumoxic AI to pursue her vision of light-based computing. She has published over 30 papers on optical information processing and holds 12 patents in photonic device design.",
+    links: [
+      { label: "LinkedIn", url: "#" },
+      { label: "Twitter", url: "#" },
+    ],
+  },
+  {
+    name: "Raj Patel",
+    role: "CTO",
+    initials: "RP",
+    color: "from-cyan-500 to-blue-500",
+    bio: "Previously a senior engineer at a major AI lab, where he led the infrastructure team responsible for training large language models. Raj holds an MS in Computer Engineering from Stanford and brings deep expertise in distributed systems, GPU programming, and now photonic computing architectures.",
+    links: [
+      { label: "LinkedIn", url: "#" },
+      { label: "GitHub", url: "#" },
+    ],
+  },
+  {
+    name: "Dr. Elena Vasquez",
+    role: "Head of Research",
+    initials: "EV",
+    color: "from-purple-500 to-blue-500",
+    bio: "A tenured professor of optical physics on leave from Caltech, Elena leads Lumoxic's fundamental research program. Her work on photon-matter interactions earned her the Young Investigator Award from the Optical Society, and she pioneered the mathematical framework behind the Binary Bounce Principle.",
+    links: [
+      { label: "Scholar", url: "#" },
+      { label: "Twitter", url: "#" },
+    ],
+  },
+  {
+    name: "Marcus Webb",
+    role: "Lead Engineer",
+    initials: "MW",
+    color: "from-green-500 to-cyan-500",
+    bio: "A full-stack hardware engineer with experience spanning FPGA design, embedded systems, and optical instrumentation. Marcus previously built precision measurement systems for a semiconductor equipment company and leads the engineering team responsible for the LNBE hardware platform.",
+    links: [
+      { label: "LinkedIn", url: "#" },
+      { label: "GitHub", url: "#" },
+    ],
+  },
+  {
+    name: "Dr. Anika Johansson",
+    role: "Research Scientist",
+    initials: "AJ",
+    color: "from-amber-500 to-orange-500",
+    bio: "Anika completed her PhD in Mathematical Physics at ETH Zurich, focusing on information-theoretic limits of optical computation. She joined Lumoxic AI to develop the statistical frameworks that ensure photon-encoded data achieves maximum information density and minimum classification error.",
+    links: [
+      { label: "Scholar", url: "#" },
+      { label: "LinkedIn", url: "#" },
+    ],
+  },
+];
+
+export const newsletters: Newsletter[] = [
+  {
+    title: "Lumoxic Weekly #12: LNBE-Base-v1 Benchmark Results",
+    date: "2026-04-25",
+    description:
+      "Detailed breakdown of v1 benchmark performance, community reactions, and what we learned from our first public model release.",
+  },
+  {
+    title: "Lumoxic Weekly #11: Energy Efficiency Deep Dive",
+    date: "2026-04-18",
+    description:
+      "How we measured our 7.5x energy improvement, methodology notes, and comparison with published GPU training costs.",
+  },
+  {
+    title: "Lumoxic Weekly #10: BounceBox Launch Recap",
+    date: "2026-04-11",
+    description:
+      "Open source simulator launch metrics, community contributions in the first week, and roadmap for v0.2.",
+  },
+  {
+    title: "Lumoxic Weekly #9: Mirror Array Manufacturing Update",
+    date: "2026-04-04",
+    description:
+      "Progress on scaling our nano-precision mirror arrays from lab prototypes to production units.",
+  },
+  {
+    title: "Lumoxic Weekly #8: Seed Round Announcement",
+    date: "2026-03-28",
+    description:
+      "Details on our funding, investor perspectives, and how the capital will accelerate our roadmap.",
+  },
+  {
+    title: "Lumoxic Weekly #7: Research Partnerships",
+    date: "2026-03-21",
+    description:
+      "Announcing our first university research partnerships and the collaborative projects we are most excited about.",
+  },
+  {
+    title: "Lumoxic Weekly #6: The Mathematics Issue",
+    date: "2026-03-14",
+    description:
+      "A special edition diving into the mathematical foundations of photon-based binary encoding.",
+  },
+  {
+    title: "Lumoxic Weekly #5: Hardware Milestone",
+    date: "2026-03-07",
+    description:
+      "Our mirror array achieved 99.7% alignment precision -- what this means for data quality and model training.",
+  },
+];
+
+export function getPost(slug: string): Post | undefined {
+  return posts.find((p) => p.slug === slug);
+}
+
+export function getPostsByCategory(category: Category): Post[] {
+  return posts.filter((p) => p.category === category);
+}
+
+export function getAllCategories(): { name: Category; count: number }[] {
+  const categories: Category[] = [
+    "Research",
+    "Engineering",
+    "Company News",
+    "Tutorial",
+  ];
+  return categories.map((c) => ({
+    name: c,
+    count: posts.filter((p) => p.category === c).length,
+  }));
+}
+
+export function formatDate(dateStr: string): string {
+  return new Date(dateStr).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}
